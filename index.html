@@ -531,7 +531,7 @@ nav.tabs .dot{position:absolute;top:4px;right:calc(50% - 16px);width:9px;height:
    そなえ帳 — 家庭の備蓄と防災の手帳
    単一HTML / 通信なし / データは端末内(localStorage)のみ
    ===================================================================== */
-const APP_VER="1.1.0";
+const APP_VER="1.2.0";
 const STORE_KEY="sonaecho-v1";
 
 /* ---------- 分類（必要量の計算式つき） ----------
@@ -838,7 +838,10 @@ function applyTheme(){
   const t=themeOverride||S.settings.theme;const dark=t==="dark"||(t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches);
   document.documentElement.setAttribute("data-theme",dark?"dark":"light");
   document.querySelector('meta[name="theme-color"]').setAttribute("content",dark?"#0E1413":"#0E7C6B");
+  setStatusBar(dark?"DARK":"LIGHT");
 }
+/* iOS アプリ: 状態バー（時刻・電池の表示）の文字色をテーマに合わせる。DARK=白い文字、LIGHT=黒い文字（@capacitor/status-bar） */
+function setStatusBar(style){if(NATIVE&&CAP.StatusBar){try{const r=CAP.StatusBar.setStyle({style});if(r&&r.catch)r.catch(()=>{});}catch(e){}}}
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change",applyTheme);
 
 function render(){
@@ -1255,8 +1258,8 @@ async function sharePaper(){
 }
 /* ライト */
 let sosTimer=null;
-function openLight(){haptic("LIGHT");const l=$("light");l.classList.add("show");l.classList.remove("off");try{navigator.wakeLock&&navigator.wakeLock.request("screen").then(w=>{l._wl=w;}).catch(()=>{});}catch(e){}}
-function closeLight(){const l=$("light");l.classList.remove("show","off");stopSos();try{l._wl&&l._wl.release();}catch(e){}}
+function openLight(){haptic("LIGHT");const l=$("light");l.classList.add("show");l.classList.remove("off");setStatusBar("LIGHT");try{navigator.wakeLock&&navigator.wakeLock.request("screen").then(w=>{l._wl=w;}).catch(()=>{});}catch(e){}}
+function closeLight(){const l=$("light");l.classList.remove("show","off");stopSos();try{l._wl&&l._wl.release();}catch(e){}applyTheme();}
 function stopSos(){if(sosTimer){clearTimeout(sosTimer);sosTimer=null;}$("light").classList.remove("off");$("lSos").innerHTML=ic("sparkle")+"SOS点滅";}
 function startSos(){
   const seq=[];const dot=220,dash=660,gap=220,lgap=660;
@@ -1447,6 +1450,7 @@ function finishOb(skip){
   window.addEventListener("keydown",e=>{if(e.key==="Escape"){closeSheet();closeLight();}});
   if("serviceWorker" in navigator&&!NATIVE&&location.protocol.startsWith("http")){try{navigator.serviceWorker.register("sw.js");}catch(e){}}
   scheduleNotifications();
+  if(NATIVE&&CAP.StatusBar)setTimeout(applyTheme,900);   /* 起動直後に StatusBar が既定の色に戻すことがあるので、少し後にもう一度当てる */
 })();
 </script>
 </body>

@@ -3,7 +3,7 @@
   "appName": "そなえ帳",
   "webDir": "www",
   "ios": {
-    "contentInset": "always",
+    "contentInset": "never",
     "backgroundColor": "#F3F6F5",
     "preferredContentMode": "mobile"
   },
@@ -11,6 +11,10 @@
     "LocalNotifications": {
       "smallIcon": "ic_stat_icon",
       "iconColor": "#0E7C6B"
+    },
+    "StatusBar": {
+      "overlaysWebView": true,
+      "style": "DEFAULT"
     }
   }
 }

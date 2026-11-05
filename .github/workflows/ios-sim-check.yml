@@ -1,0 +1,104 @@
+# iOS シミュレータでの起動確認。ビルドしたアプリを iPhone と iPad のシミュレータで実際に起動し、
+#   - ネイティブとして動くか、プラグイン（App・Filesystem・Haptics・LocalNotifications・Preferences・Share・StatusBar）が使えるか
+#   - 端末への保存（Preferences）・ファイルの書き出し（Filesystem）・状態バーの色の切り替えが動くか
+#   - サンプルデータで主な画面と、防災カードの共有シートが表示されるか（スクリーンショットを成果物に残す）
+# を確かめる。自己診断の中身は tools/sim-selfcheck.js（www/index.html にだけ入れる。リポジトリの index.html は変えない）、
+# 起動と撮影は tools/sim-run.sh。Xcode は 26 に固定する理由は ios-build.yml と同じ（Capacitor 7 は UIScene 未対応）。
+name: iOS simulator check
+
+on:
+  push:
+    paths:
+      - "index.html"
+      - "ios-app/**"
+      - "tools/sim-selfcheck.js"
+      - "tools/sim-run.sh"
+      - ".github/workflows/ios-sim-check.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: ios-sim-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  simulator:
+    runs-on: macos-26
+    timeout-minutes: 50
+    env:
+      LANG: en_US.UTF-8
+      LC_ALL: en_US.UTF-8
+    defaults:
+      run:
+        shell: bash
+        working-directory: ios-app
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: ios-app/package-lock.json
+
+      - name: Select Xcode 26
+        run: |
+          set -euo pipefail
+          V=$(xcodebuild -version 2>/dev/null | sed -n 1p)
+          case "$V" in
+            "Xcode 26."*) echo "既定の $V を使う" ;;
+            *)
+              X=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | tail -n 1 || true)
+              [ -n "$X" ] || { echo "::error::ランナーに Xcode 26 がありません（既定は $V）"; exit 1; }
+              sudo xcode-select -s "$X/Contents/Developer"
+              echo "既定の $V から $X に切り替えた" ;;
+          esac
+          xcodebuild -version
+          xcrun simctl list devices available | grep -E "iPhone|iPad" | head -30
+
+      - name: Install packages
+        run: npm ci
+
+      - name: Copy web assets and add the self-check
+        run: |
+          set -euo pipefail
+          npm run sync-web
+          python3 - <<'PY'
+          p = "www/index.html"
+          s = open(p, encoding="utf-8").read()
+          js = open("../tools/sim-selfcheck.js", encoding="utf-8").read()
+          assert s.count("</body>") == 1
+          s = s.replace("</body>", "<script>\n" + js + "\n</script>\n</body>")
+          open(p, "w", encoding="utf-8").write(s)
+          print("self-check added")
+          PY
+
+      - name: Capacitor sync (pod install)
+        run: npx cap sync ios
+
+      - name: Build for iOS Simulator (Debug, no signing)
+        run: |
+          set -o pipefail
+          xcodebuild build \
+            -workspace ios/App/App.xcworkspace -scheme App \
+            -destination 'generic/platform=iOS Simulator' \
+            -configuration Debug CODE_SIGNING_ALLOWED=NO \
+            -derivedDataPath "$RUNNER_TEMP/dd" \
+            2>&1 | tee build-simulator.log | tail -20
+          grep -q '\*\* BUILD SUCCEEDED \*\*' build-simulator.log || { echo "::error::BUILD SUCCEEDED がありません"; exit 1; }
+
+      - name: Run on simulators
+        run: |
+          bash ../tools/sim-run.sh "$RUNNER_TEMP/dd/Build/Products/Debug-iphonesimulator/App.app" "$RUNNER_TEMP/sim" \
+            "iphone:^iPhone [0-9]+ Pro Max$" "ipad:^iPad Pro 13-inch"
+          STATUS=$?
+          cat "$RUNNER_TEMP/sim/summary.md" >> "$GITHUB_STEP_SUMMARY"
+          exit $STATUS
+
+      - name: Upload screenshots and logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-simulator
+          path: ${{ runner.temp }}/sim
+          if-no-files-found: warn
+          retention-days: 14
