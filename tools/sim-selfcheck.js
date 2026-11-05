@@ -40,10 +40,15 @@
       ["ration",()=>sheetRation()],
       ["paper",()=>sheetPaper()],
     ];
-    if(has("startInspect"))steps.push(["inspect",()=>{closeSheet();showTab("home");startInspect();}]);
-    if(has("sheetSafety"))steps.push(["safety",()=>{closeSheet();showTab("sos");sheetSafety();}]);
+    /* v1.2: 点検（2か所目まで進める）・家族の安否（3人分を記録）・まとめて追加（3品を選んだ状態） */
+    if(has("startInspect"))steps.push(["inspect",()=>{closeSheet();showTab("home");startInspect();if(insp){insp.step=Math.min(2,insp.places.length);sheetInspect();}}]);
+    if(has("sheetSafety"))steps.push(["safety",()=>{closeSheet();showTab("sos");const f=S.family;["ok","ok","","hurt"].forEach((st,i)=>{if(st&&f[i])setSafety(f[i].id,st);});sheetSafety();}]);
+    if(has("setAddMode"))steps.push(["addmulti",()=>{closeSheet();stockSeg="list";showTab("stock");sheetAdd();setAddMode(true);[0,0,8,8,8,31].forEach(i=>pickPreset(i));}]);
     steps.push(["dark",()=>{closeSheet();S.settings.theme="dark";applyTheme();showTab("home");}]);
     for(const [name,fn] of steps){try{fn();window.scrollTo(0,0);}catch(e){log("ERR","step "+name+" "+e.message);}await wait(1500);log("SHOT",name);await wait(3500);}
+    /* 大きい画面（iPad）では2列、iPhone では1列になっているか */
+    await check("layout",async()=>{closeSheet();showTab("home");const d=getComputedStyle(document.querySelector(".screen.active")).display,w=innerWidth;if((w>=760)!==(d==="grid"))throw new Error("width "+w+" display "+d);return w+"px "+d;});
+    if(has("safetyText"))await check("safety-text",async()=>{const t=safetyText();if(!/無事/.test(t))throw new Error(t);return t.split("\n").length+" lines";});
     await check("statusbar-dark",async()=>{const i=await P().StatusBar.getInfo();if(i.style!=="DARK")throw new Error("style "+i.style);return i.style;});
     /* 最後に、防災カードの画像を共有シートで開いて撮る（Filesystem に書き出し → Share） */
     S.settings.theme="auto";applyTheme();closeSheet();showTab("sos");

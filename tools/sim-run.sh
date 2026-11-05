@@ -75,7 +75,7 @@ for spec in "$@"; do
   R="OK"
   [ "$DONE" = 1 ] || { echo "::error::$TAG: 自己診断が最後まで進みませんでした（SC|DONE が無い）"; R="NG"; }
   grep -q '^SC|INFO|native=true' "$OUT/$TAG-selfcheck.txt" || { echo "::error::$TAG: ネイティブとして動いていません"; R="NG"; }
-  for k in preferences filesystem save-to-preferences statusbar-dark; do
+  for k in preferences filesystem save-to-preferences statusbar-dark layout; do
     grep -q "^SC|OK|$k" "$OUT/$TAG-selfcheck.txt" || { echo "::error::$TAG: $k の確認が通りません"; R="NG"; }
   done
   if grep -q '^SC|ERR|' "$OUT/$TAG-selfcheck.txt"; then echo "::error::$TAG: 自己診断にエラーがあります"; grep '^SC|ERR|' "$OUT/$TAG-selfcheck.txt"; R="NG"; fi

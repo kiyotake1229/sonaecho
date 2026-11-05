@@ -422,6 +422,82 @@ nav.tabs .dot{position:absolute;top:4px;right:calc(50% - 16px);width:9px;height:
   #printArea{display:block!important}
   #printArea img{width:100%;height:auto;display:block}
 }
+/* ---- v1.2: 点検・家族の安否・まとめて追加・大きい画面 ---- */
+.ins-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.ins-head .bar{flex:1;height:6px}
+.ins-places{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 2px}
+.ins-row{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);transition:background .2s}
+.ins-row:last-child{border-bottom:none}
+.ins-ck{width:30px;height:30px;border-radius:10px;border:2px solid var(--line);display:grid;place-items:center;background:var(--card);transition:all .2s}
+.ins-ck svg.i{width:16px;height:16px;stroke-width:3;color:#fff;opacity:0;transform:scale(.4);transition:all .2s}
+.ins-row.on .ins-ck{background:var(--p);border-color:var(--p)}
+.ins-row.on .ins-ck svg.i{opacity:1;transform:scale(1)}
+.ins-b{min-width:0;cursor:pointer}
+.ins-b b{display:block;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ins-b small{display:flex;gap:6px;margin-top:3px}
+.ins-row .qty{display:flex;align-items:center;gap:2px}
+.ins-row .qty b{min-width:34px;text-align:center;font-size:15px;font-weight:800}
+.ins-row .qty small{font-size:10.5px;color:var(--sub);font-weight:600}
+.ins-row .qty button{width:30px;height:30px;border-radius:9px;background:var(--card2);display:grid;place-items:center}
+.ins-row .qty button svg.i{width:15px;height:15px}
+.ins-acts{grid-column:2/-1;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ins-acts .qchip{display:inline-flex;align-items:center;gap:4px}
+.ins-acts .qchip svg.i{width:14px;height:14px}
+.ins-date{width:auto!important;padding:6px 10px!important;font-size:13px!important;border-radius:10px!important}
+.ins-done{text-align:center;padding:6px 0 4px}
+.ins-done h2{justify-content:center}
+.ins-badge{width:64px;height:64px;border-radius:20px;margin:0 auto 10px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--p),var(--p2));box-shadow:0 10px 24px rgba(14,124,107,.35);animation:pop .5s ease}
+.ins-badge svg.i{width:32px;height:32px}
+.saf-card{cursor:pointer;transition:transform .15s}
+.saf-card:active{transform:scale(.985)}
+.saf-card h3 .more{margin-left:auto}
+.saf-avs{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
+.saf-av{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;font-weight:700;color:var(--sub);min-width:52px}
+.saf-av .av,.saf-top .av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:16px;box-shadow:0 0 0 3px var(--card),0 0 0 5px var(--line)}
+.saf-av.ok .av{box-shadow:0 0 0 3px var(--card),0 0 0 5px var(--ok)}
+.saf-av.warn .av{box-shadow:0 0 0 3px var(--card),0 0 0 5px var(--warn)}
+.saf-av.bad .av{box-shadow:0 0 0 3px var(--card),0 0 0 5px var(--bad)}
+.saf-av b{font-size:12px;color:var(--text);max-width:72px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.saf-av.ok small{color:var(--ok)}.saf-av.warn small{color:var(--warn)}.saf-av.bad small{color:var(--bad)}
+.saf-row{background:var(--card2);border-radius:16px;padding:12px;margin-bottom:10px}
+.saf-top{display:flex;align-items:center;gap:12px}
+.saf-top .av{box-shadow:none;flex:none}
+.saf-top .fb{flex:1;min-width:0}
+.saf-top .fb b{display:block;font-size:15px}
+.saf-top .fb small{display:block;font-size:12px;color:var(--sub)}
+.saf-top a{color:var(--p);display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--pl);flex:none}
+.saf-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 8px}
+.saf-b{padding:10px 4px;border-radius:12px;font-size:13.5px;font-weight:800;background:var(--card);border:1.5px solid var(--line);color:var(--sub);transition:all .15s}
+.saf-b:active{transform:scale(.95)}
+.saf-b.ok.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.saf-b.warn.on{background:var(--warn);border-color:var(--warn);color:#fff}
+.saf-b.bad.on{background:var(--bad);border-color:var(--bad);color:#fff}
+.saf-place{padding:9px 12px;font-size:14px;background:var(--card)}
+.preset{position:relative}
+.preset .pcnt{position:absolute;top:6px;right:6px;min-width:22px;height:22px;border-radius:11px;background:var(--p);color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center;padding:0 6px;animation:pop .25s}
+.preset .pminus{position:absolute;top:6px;left:6px;width:24px;height:24px;border-radius:8px;background:var(--card);box-shadow:var(--shadow2);display:grid;place-items:center;color:var(--sub)}
+.preset .pminus svg.i{width:14px;height:14px}
+.bulkbar{position:sticky;bottom:0;margin:12px -4px 0;padding:10px 12px;border-radius:16px;background:var(--card);box-shadow:0 -6px 20px rgba(20,44,40,.12);display:flex;align-items:center;gap:10px;font-size:12.5px;font-weight:700;color:var(--sub);z-index:2}
+.bulkbar span{flex:1;min-width:0}
+.sq{margin:0 0 10px}
+.sq input{padding-top:10px;padding-bottom:10px}
+/* 大きい画面（iPad・パソコン）: 2列にして、入力画面は真ん中に出す */
+@media (min-width:760px){
+  #app{max-width:1000px;padding-left:12px;padding-right:12px}
+  nav.tabs{max-width:1000px}
+  .screen.active{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px;align-items:start}
+  .screen>:is(.demo-bar,.hero,.alerts,.sec-head,.tools,.seg,.chips,.mini,.search,.wide,.wide-list,.empty,.sos-hero,.saf-card,p,.ver,div:not([class])){grid-column:1/-1}
+  .screen>.mini{justify-self:start}
+  .wide-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px;align-items:start}
+  .wide-list>:is(.sec-head,.empty){grid-column:1/-1}
+  .tools.big{grid-template-columns:repeat(4,1fr)}
+  .fab{right:calc(50% - 480px)}
+  .sheet{top:50%;bottom:auto;max-width:600px;border-radius:26px;transform:translate(-50%,-46%) scale(.98);opacity:0;pointer-events:none;max-height:88vh;max-height:88dvh;padding-bottom:24px;transition:transform .3s cubic-bezier(.32,.72,0,1),opacity .22s}
+  .sheet.show{transform:translate(-50%,-50%);opacity:1;pointer-events:auto}
+  .sheet .grab{display:none}
+  .toast{bottom:calc(110px + var(--safe-b))}
+}
+
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -733,7 +809,7 @@ async function testNotification(){
 }
 
 /* ---------- 保存（localStorage ＋ ネイティブPreferencesの二重化） ---------- */
-const DEF=()=>({v:1,setup:{done:false},demo:false,hh:{adults:2,kids:0,infants:0,elderly:0,pets:0,days:3},items:[],shop:[],checks:{},custom:{},family:[],meet:{p1:"",p2:"",shelter:"",memo:""},notes:[],msg:{name:"",place:"",phone:""},settings:{theme:"auto",notifyDays:30,notifyExp:true,notifyCheck:true,lastCheck:null,notifAsked:false},stats:{consumed:0,added:0}});
+const DEF=()=>({v:1,setup:{done:false},demo:false,hh:{adults:2,kids:0,infants:0,elderly:0,pets:0,days:3},items:[],shop:[],checks:{},custom:{},family:[],meet:{p1:"",p2:"",shelter:"",memo:""},notes:[],safety:{},msg:{name:"",place:"",phone:""},settings:{theme:"auto",notifyDays:30,notifyExp:true,notifyCheck:true,lastCheck:null,notifAsked:false},stats:{consumed:0,added:0}});
 let S=DEF();
 function load(){
   try{const j=localStorage.getItem(STORE_KEY);if(j)S=Object.assign(DEF(),JSON.parse(j));}catch(e){}
@@ -811,7 +887,7 @@ const LEVELS=[[0,"これから"],[20,"はじめの一歩"],[40,"そなえ中"],[
 const levelName=t=>{let n=LEVELS[0][1];LEVELS.forEach(([m,nm])=>{if(t>=m)n=nm;});return n;};
 
 /* ---------- UI 基本 ---------- */
-let tab="home",stockSeg="list",stockCat="all",stockGroup="cat",themeOverride=null,formShopId=null,formNoExp=false,rationDays=0,paperCv=null;
+let tab="home",stockSeg="list",stockCat="all",stockGroup="cat",stockQ="",themeOverride=null,formShopId=null,formNoExp=false,rationDays=0,paperCv=null,insp=null,addMulti=false,addCounts={};
 const SHOT=new URLSearchParams(location.search).get("shot")==="1";
 const snap=()=>JSON.stringify(S);
 /* undo = {snap:操作前の状態, after:元に戻したあとに開き直す画面}。削除・使った・買い足しの追加などで「元に戻す」を出す */
@@ -877,8 +953,8 @@ function renderHome(){
   if(soon.length)alerts+=`<div class="alert warn" onclick="stockSeg='exp';showTab('stock')">${ic("clock")}<div>${S.settings.notifyDays}日以内に期限が来るものが ${soon.length}点<small>${esc(soon.slice(0,3).map(i=>i.name).join("・"))}${soon.length>3?" ほか":""}。今のうちに食べて買い足しましょう</small></div></div>`;
   const shopN=S.shop.filter(s=>!s.done).length;
   if(shopN)alerts+=`<div class="alert info" onclick="stockSeg='shop';showTab('stock')">${ic("cart")}<div>買い足しリストに ${shopN}件<small>次の買い物で忘れずに</small></div></div>`;
-  if(due)alerts+=`<div class="alert info" onclick="doCheckDone()">${ic("cal")}<div>備蓄の点検の時期です（${fmtMD(due)}〜）<small>期限と数量を見直したら、タップして記録</small></div></div>`;
-  else if(ncd!==null&&ncd<=14)alerts+=`<div class="alert info" onclick="doCheckDone()">${ic("cal")}<div>あと${ncd}日で備蓄の点検日（${fmtD(nc)}）<small>期限と数量を見直したら、タップして記録</small></div></div>`;
+  if(due)alerts+=`<div class="alert info" onclick="startInspect()">${ic("cal")}<div>備蓄の点検の時期です（${fmtMD(due)}〜）<small>タップして点検を始める。置き場所ごとに5分ほど</small></div></div>`;
+  else if(ncd!==null&&ncd<=14)alerts+=`<div class="alert info" onclick="startInspect()">${ic("cal")}<div>あと${ncd}日で備蓄の点検日（${fmtD(nc)}）<small>タップして点検を始める。置き場所ごとに5分ほど</small></div></div>`;
   if(!S.items.length)alerts+=`<div class="alert ok" onclick="openAddCat('water')">${ic("plus")}<div>まずは家にある備蓄を登録しましょう<small>水・食料・トイレの3つから始めるのがおすすめ</small></div></div>`;
   const all=S.items.length?nextActions(sc):[],acts=all.slice(0,3),expAct=all.find(a=>a.key==="exp");if(expAct&&!acts.includes(expAct))acts.push(expAct);   /* 期限の未登録は上位3件に入らなくても出す */
   const shortIds=tc.filter(c=>cov(c)<1).map(c=>c.id);
@@ -893,12 +969,12 @@ function renderHome(){
     </div>
   </div>
   ${acts.length?`<div class="card" style="animation-delay:.04s"><h3>${ic("sparkle")}次にやること<button class="more" onclick="sheetScore()">内訳 ${ic("chevr")}</button></h3><div style="margin-top:4px">${acts.map(a=>`<button class="next" onclick="${a.on}"><span class="nic cat-c${a.c}">${ic(a.ic)}</span><span class="nb2"><b>${esc(a.t)}</b><small>${esc(a.s)}</small></span>${a.inList?`<span class="done" aria-label="買い足しリストに入っています">${ic("check")}</span>`:a.pts?`<span class="gain">+${Math.max(1,Math.round(a.g))}点</span>`:""}${ic("chevr")}</button>`).join("")}</div></div>`:""}
-  <div class="card" style="animation-delay:.08s"><h3>${ic("box")}必要量に対する備え <button class="more" onclick="event.stopPropagation();showTab('stock')">備蓄へ ${ic("chevr")}</button></h3>
+  <div class="card${acts.length?"":" wide"}" style="animation-delay:.08s"><h3>${ic("box")}必要量に対する備え <button class="more" onclick="event.stopPropagation();showTab('stock')">備蓄へ ${ic("chevr")}</button></h3>
     <div class="bars" style="margin-top:14px">${tc.map(c=>barRow(c)).join("")}</div>
     ${shortBtn}
     <p class="muted small" style="margin-top:12px">農林水産省などの目安をもとに計算。期限切れは数に入れません。</p>
   </div>
-  ${alerts?`<div style="animation:rise .35s .1s both">${alerts}</div>`:""}
+  ${alerts?`<div class="alerts" style="animation:rise .35s .1s both">${alerts}</div>`:""}
   <div class="sec-head"><h3>もしもの道具</h3><span class="cnt">通信不要</span></div>
   <div class="tools" style="margin-bottom:14px">
     <button class="tool" onclick="openLight()"><span class="tic cat-c4">${ic("light")}</span>ライト</button>
@@ -907,7 +983,7 @@ function renderHome(){
     <button class="tool" onclick="sheetMsg()"><span class="tic cat-c3">${ic("msg")}</span>安否連絡</button>
   </div>
   <div class="card" style="animation-delay:.15s"><div class="tip"><span class="tic">${ic("star")}</span><div><b>${esc(tip[0])}</b><p>${esc(tip[1])}</p></div></div></div>
-  <div class="card flat" style="animation-delay:.2s"><div class="hh" style="border:none;padding:0"><div class="l"><span class="ic">${ic("cal")}</span><div>${due?`<b>点検の時期です</b><small>${fmtD(due)}から。期限と数量を見直しましょう</small>`:`<b>次の点検日 ${fmtD(nc)}</b><small>${S.settings.lastCheck?`前回の点検：${fmtD(S.settings.lastCheck)}`:"年2回（3月1日・9月1日）に見直すのが目安"}</small>`}</div></div><button class="btn sec sm" onclick="doCheckDone()">点検した</button></div></div>`;
+  <div class="card flat" style="animation-delay:.2s"><div class="hh" style="border:none;padding:0"><div class="l"><span class="ic">${ic("cal")}</span><div>${due?`<b>点検の時期です</b><small>${fmtD(due)}から。期限と数量を見直しましょう</small>`:`<b>次の点検日 ${fmtD(nc)}</b><small>${S.settings.lastCheck?`前回の点検：${fmtD(S.settings.lastCheck)}`:"年2回（3月1日・9月1日）に見直すのが目安"}</small>`}</div></div><button class="btn sec sm" onclick="startInspect()">点検する</button></div></div>`;
   requestAnimationFrame(()=>requestAnimationFrame(()=>{const f=$("ringFg");if(f)f.style.strokeDashoffset=circ*(1-sc.total/100);document.querySelectorAll("#s-home .bar i").forEach(b=>b.style.width=b.dataset.w+"%");}));
 }
 /* 足りない分を何をいくつ買えばよいか。いま一番多く持っている品（1つあたりの量があるもの）を基準にする */
@@ -948,6 +1024,58 @@ function barRow(c){
   return `<div class="bar-row" onclick="stockCat='${c.id}';stockSeg='list';showTab('stock')"><span class="bar-ic">${ic(c.ic)}</span><div class="bar-body"><div class="bar-top"><span style="color:var(--text)">${c.track}</span><span>${fmtN(h)} / ${fmtN(n)} ${c.unit}</span></div><div class="bar"><i class="${cls}" data-w="${Math.round(p*100)}"></i></div>${p>=1?`<div class="bar-sub" style="color:var(--ok)">${S.hh.days}日分を満たしています</div>`:`<div class="bar-sub">あと ${fmtN(Math.max(0,n-h))}${c.unit}（${c.hint}）</div>`}</div></div>`;
 }
 function doCheckDone(){S.settings.lastCheck=todayStr();save();haptic("ok");toast("点検を記録しました","check");render();}
+/* ---------- 点検（年2回）: 置き場所ごとに、数と期限を確かめる ----------
+   変えた数・期限はその場で保存する。最後に「点検を記録して終わる」で前回の点検日を今日にする */
+function inspPlaces(){
+  const pl=i=>i.place||"置き場所 未設定",order=p=>{const i=PLACES.indexOf(p);return i<0?99:i;};
+  const map={};S.items.forEach(it=>{(map[pl(it)]=map[pl(it)]||[]).push(it.id);});
+  return Object.keys(map).sort((a,b)=>order(a)-order(b)).map(p=>({name:p,ids:map[p]}));
+}
+function startInspect(){
+  if(!S.items.length){toast("備蓄を登録すると点検できます","info");return;}
+  insp={step:0,places:inspPlaces(),seen:{},fixed:{},orig:{},disposed:[],dated:{}};sheetInspect();
+}
+function sheetInspect(){
+  if(!insp)return;const n=insp.places.length;
+  if(insp.step<=0){
+    const total=insp.places.reduce((a,p)=>a+p.ids.length,0);
+    openSheet(`<h2>${ic("checksq")}備蓄の点検</h2><p class="sub">置き場所ごとに、数と期限を確かめます。${n}か所・${total}品、5分ほどで終わります</p>
+    <div class="ins-places">${insp.places.map(p=>`<span class="pill">${esc(p.name)} ${p.ids.length}</span>`).join("")}</div>
+    <div class="nbox">${ic("info")}<div>数が違えば −＋ で直します。期限切れは「処分した」で買い足しリストへ。最後に、足りない分もまとめて入れられます。</div></div>
+    <button class="btn pri" style="margin-top:14px" onclick="insp.step=1;sheetInspect()">${ic("play")}始める</button>
+    <button class="btn ghost" style="margin-top:8px" onclick="insp=null;closeSheet();doCheckDone()">点検は済んでいる（記録だけする）</button>`);
+    return;
+  }
+  if(insp.step>n){sheetInspectDone();return;}
+  const p=insp.places[insp.step-1],items=p.ids.map(id=>S.items.find(i=>i.id===id)).filter(Boolean);
+  openSheet(`<div class="ins-head"><span class="muted small">${insp.step} / ${n} か所</span><div class="bar"><i class="g" style="width:${Math.round((insp.step-1)/n*100)}%"></i></div></div>
+  <h2>${ic("pin")}${esc(p.name)}</h2><p class="sub">数が合っていれば左の丸をタップ。違えば −＋ で直します</p>
+  <div id="insList">${items.map(inspRow).join("")}</div>
+  <div class="btn-row"><button class="btn ghost" style="flex:0 0 auto;width:auto;padding:13px 16px" onclick="insp.step--;sheetInspect()" aria-label="戻る">${ic("back")}</button><button class="btn pri" onclick="inspNext()">${insp.step<n?"全部確認して次の場所へ":"全部確認して終わる"}</button></div>`);
+}
+function inspRow(it){
+  const e=expState(it),seen=insp&&insp.seen[it.id],bad=it.qty>0&&isExpired(it),ne=needsExp(it);
+  return `<div class="ins-row${seen?" on":""}" id="ir-${it.id}"><button class="ins-ck" onclick="inspToggle('${it.id}')" aria-label="${esc(it.name)}を確認">${ic("check")}</button>
+  <div class="ins-b" onclick="inspToggle('${it.id}')"><b>${esc(it.name)}</b><small>${it.exp?`<span class="badge ${e.k}">${e.t}</span>`:ne?`<span class="badge unset">期限未登録</span>`:`<span class="badge gray">期限なし</span>`}</small></div>
+  <div class="qty"><button onclick="inspQty('${it.id}',-1)" aria-label="減らす">${ic("minus")}</button><b>${fmtN(it.qty)}<small>${esc(it.unit)}</small></b><button onclick="inspQty('${it.id}',1)" aria-label="増やす">${ic("plus")}</button></div>
+  ${bad||ne?`<div class="ins-acts">${bad?`<button class="qchip" onclick="inspDispose('${it.id}')">${ic("trash")}処分した（買い足しへ）</button>`:""}${ne?`<span class="qlab">期限</span>${[[12,"1年"],[36,"3年"],[60,"5年"]].map(([m,l])=>`<button class="qchip" onclick="inspExpDate('${it.id}',addMonths(${m}))">今日から${l}</button>`).join("")}<input type="date" class="ins-date" onchange="inspExpDate('${it.id}',this.value)" aria-label="${esc(it.name)}の期限">`:""}</div>`:""}</div>`;
+}
+function inspRefresh(id){const it=S.items.find(i=>i.id===id),el=$("ir-"+id);if(it&&el)el.outerHTML=inspRow(it);}
+function inspToggle(id){if(!insp)return;insp.seen[id]=!insp.seen[id];haptic(insp.seen[id]?"ok":"LIGHT");inspRefresh(id);}
+function inspQty(id,d){const it=S.items.find(i=>i.id===id);if(!it||!insp)return;if(!(id in insp.orig))insp.orig[id]=it.qty;it.qty=Math.max(0,fmtN(it.qty+d));insp.fixed[id]=it.qty!==insp.orig[id]?1:0;insp.seen[id]=true;save();haptic("LIGHT");inspRefresh(id);}
+function inspDispose(id){const it=S.items.find(i=>i.id===id);if(!it||!insp||!(it.qty>0))return;const q=it.qty;it.qty=0;
+  const ex=S.shop.find(s=>!s.done&&(s.itemId===id||s.name===it.name));if(ex){ex.qty=Math.max(ex.qty||0,q);if(!ex.itemId)ex.itemId=id;}else S.shop.unshift({id:uid(),name:it.name,qty:q,unit:it.unit,itemId:id,done:false});
+  insp.disposed.push(id);insp.seen[id]=true;save();haptic("ok");inspRefresh(id);}
+function inspExpDate(id,v){const it=S.items.find(i=>i.id===id);if(!v||!it||!insp)return;it.exp=v;it.noExp=false;insp.dated[id]=1;insp.seen[id]=true;save();haptic("ok");inspRefresh(id);}
+function inspNext(){if(!insp)return;insp.places[insp.step-1].ids.forEach(id=>insp.seen[id]=true);insp.step++;haptic("LIGHT");sheetInspect();}
+function sheetInspectDone(){
+  const cnt=o=>Object.keys(o).filter(k=>o[k]).length,shortIds=trackedCats().filter(c=>cov(c)<1).map(c=>c.id);
+  openSheet(`<div class="ins-done"><span class="ins-badge">${ic("shield")}</span><h2>点検おつかれさまでした</h2><p class="sub">記録すると、次の点検日は ${fmtD(nextCheckDate())} です</p></div>
+  <div class="kv"><div><small>確認した品</small><b>${cnt(insp.seen)}</b></div><div><small>数を直した</small><b>${cnt(insp.fixed)}</b></div><div><small>処分した（買い足しへ）</small><b>${insp.disposed.length}</b></div><div><small>期限を入れた</small><b>${cnt(insp.dated)}</b></div></div>
+  ${shortIds.length?`<div class="nbox warn">${ic("cart")}<div><b>${shortIds.map(id=>CAT[id].track).join("・")}が目標に足りません</b><br><button class="link" onclick="addPlans(${JSON.stringify(shortIds).replace(/"/g,"'")});this.outerHTML='買い足しリストに入れました'">足りない分を買い足しリストへ</button></div></div>`:`<div class="nbox ok">${ic("check")}<div>必要量はすべて目標を満たしています</div></div>`}
+  <button class="btn pri" style="margin-top:14px" onclick="finishInspect()">${ic("check")}点検を記録して終わる</button>`);
+}
+function finishInspect(){insp=null;S.settings.lastCheck=todayStr();save();haptic("ok");closeSheet();toast(`点検を記録しました。次は ${fmtD(nextCheckDate())}`,"check");render();}
 function sheetScore(){
   const sc=score();const tc=trackedCats();const D=S.hh.days;
   openSheet(`<h2>${ic("shield")}そなえ度の内訳</h2><p class="sub">${esc(sc.level)}（${sc.total}点）。世帯 ${HH().p}人・${D}日分を基準に計算しています</p>
@@ -976,20 +1104,26 @@ function stockList(){
   const cats=activeCats();const cnt=id=>S.items.filter(i=>i.cat===id).length;
   const chips=`<div class="chips"><button class="chip ${stockCat==="all"?"on":""}" onclick="stockCat='all';showTab('stock')">すべて <span class="n">${S.items.length}</span></button>${cats.map(c=>`<button class="chip ${stockCat===c.id?"on":""}" onclick="stockCat='${c.id}';showTab('stock')">${ic(c.ic)}${c.name}${cnt(c.id)?` <span class="n">${cnt(c.id)}</span>`:""}</button>`).join("")}</div>`;
   let head="";
-  if(stockCat!=="all"){const c=CAT[stockCat];if(c&&c.target){const n=need(c),h=have(c),p=cov(c);head=`<div class="card" style="padding:14px"><div class="bar-top"><span>${c.track}の備え（${c.hint}）</span><span>${fmtN(h)} / ${fmtN(n)}${c.unit}</span></div><div class="bar"><i class="${p>=1?"g":p>=.5?"":"w"}" data-w="${Math.round(p*100)}"></i></div>${p<1?`<p class="muted small" style="margin-top:8px">あと${fmtN(Math.ceil((n-h)*10-1e-9)/10)}${c.unit}で${S.hh.days}日分になります</p>`:`<p class="muted small" style="margin-top:8px">${S.hh.days}日分を満たしています</p>`}</div>`;}}
+  if(stockCat!=="all"){const c=CAT[stockCat];if(c&&c.target){const n=need(c),h=have(c),p=cov(c);head=`<div class="card wide" style="padding:14px"><div class="bar-top"><span>${c.track}の備え（${c.hint}）</span><span>${fmtN(h)} / ${fmtN(n)}${c.unit}</span></div><div class="bar"><i class="${p>=1?"g":p>=.5?"":"w"}" data-w="${Math.round(p*100)}"></i></div>${p<1?`<p class="muted small" style="margin-top:8px">あと${fmtN(Math.ceil((n-h)*10-1e-9)/10)}${c.unit}で${S.hh.days}日分になります</p>`:`<p class="muted small" style="margin-top:8px">${S.hh.days}日分を満たしています</p>`}</div>`;}}
   const tog=S.items.length?`<div class="mini"><button class="${stockGroup==="cat"?"on":""}" onclick="stockGroup='cat';showTab('stock')">分類ごと</button><button class="${stockGroup==="place"?"on":""}" onclick="stockGroup='place';showTab('stock')">置き場所ごと</button></div>`:"";
+  const srch=S.items.length>4?`<div class="search sq">${ic("search")}<input id="stockQ" type="search" placeholder="備蓄を探す（名前・置き場所・メモ）" value="${esc(stockQ)}" oninput="stockQ=this.value;$('stockBody').innerHTML=stockListBody()"></div>`:"";
+  return chips+head+tog+srch+`<div id="stockBody" class="wide-list">${stockListBody()}</div><div style="height:70px"></div>`;
+}
+/* 一覧の中身（検索の入力中は、ここだけ描き直す） */
+function stockListBody(){
   const expKey=i=>i.exp||"9999";
   const byName=(a,b)=>a.name.localeCompare(b.name,"ja")||(expKey(a)>expKey(b)?1:expKey(a)<expKey(b)?-1:0);
   const pOrder=p=>{const i=PLACES.indexOf(p);return i<0?99:i;};
   const catOf=i=>(CAT[i.cat]||CAT.other).c;
-  let list=S.items.filter(i=>stockCat==="all"||i.cat===stockCat);
+  const q=stockQ.trim();
+  let list=S.items.filter(i=>(stockCat==="all"||i.cat===stockCat)&&(!q||i.name.includes(q)||(i.place||"").includes(q)||(i.memo||"").includes(q)));
   list=list.slice().sort(stockGroup==="place"?(a,b)=>pOrder(a.place)-pOrder(b.place)||catOf(a)-catOf(b)||byName(a,b):(a,b)=>catOf(a)-catOf(b)||byName(a,b));
-  let html=chips+head+tog;
-  if(!list.length)html+=`<div class="empty"><div class="eic">${ic("box")}</div><b>${stockCat==="all"?"まだ備蓄がありません":"この分類はまだ空です"}</b>右下の＋から追加できます。<br>よく使うものはプリセットから選べます</div>`;
+  let html="";
+  if(!list.length)html=q?`<div class="empty"><div class="eic">${ic("search")}</div><b>「${esc(q)}」に合う備蓄はありません</b>別のことばで探すか、右下の＋から追加できます</div>`:`<div class="empty"><div class="eic">${ic("box")}</div><b>${stockCat==="all"?"まだ備蓄がありません":"この分類はまだ空です"}</b>右下の＋から追加できます。<br>よく使うものはプリセットから選べます</div>`;
   else if(stockGroup==="place"){const pl=i=>i.place||"置き場所 未設定";let cur=null;list.forEach(it=>{if(pl(it)!==cur){cur=pl(it);html+=`<div class="sec-head"><h3>${esc(cur)}</h3><span class="cnt">${list.filter(i=>pl(i)===cur).length}</span></div>`;}html+=itemRow(it);});}
   else if(stockCat==="all"){let cur="";list.forEach(it=>{if(it.cat!==cur){cur=it.cat;html+=`<div class="sec-head"><h3>${(CAT[cur]||CAT.other).name}</h3><span class="cnt">${list.filter(i=>i.cat===cur).length}</span></div>`;}html+=itemRow(it);});}
-  else html+=list.map(itemRow).join("");
-  return html+`<div style="height:70px"></div>`;
+  else html=list.map(itemRow).join("");
+  return html;
 }
 function stockExp(){
   if(!S.items.length)return `<div class="empty"><div class="eic">${ic("cal")}</div><b>まだ備蓄がありません</b>期限を登録すると、切れる前にここに並びます</div>`;
@@ -1007,13 +1141,16 @@ function stockExp(){
 function shopTarget(s){const it=s.itemId&&S.items.find(i=>i.id===s.itemId);if(it)return {it};const p=presetOf(s.preset||s.name);return p?{p}:null;}
 function stockShop(){
   const open=S.shop.filter(s=>!s.done),done=S.shop.filter(s=>s.done);
-  let html=`<div class="card" style="padding:12px"><div style="display:flex;gap:8px"><input id="shopIn" placeholder="買うものを追加（例：水2L 6本）" onkeydown="if(event.key==='Enter')addShopFromInput()"><button class="btn pri sm" style="flex:none" onclick="addShopFromInput()" aria-label="追加">${ic("plus")}</button></div></div>`;
+  let html=`<div class="card wide" style="padding:12px"><div style="display:flex;gap:8px"><input id="shopIn" placeholder="買うものを追加（例：水2L 6本）" onkeydown="if(event.key==='Enter')addShopFromInput()"><button class="btn pri sm" style="flex:none" onclick="addShopFromInput()" aria-label="追加">${ic("plus")}</button></div></div>`;
+  if(open.length)html+=`<button class="btn ghost sm wide" style="width:100%;margin-bottom:12px" onclick="shareShop()">${ic("share")}買い足しリストを送る（LINE・メールなど）</button>`;
   if(!S.shop.length)html+=`<div class="empty"><div class="eic">${ic("cart")}</div><b>買い足しリストは空です</b>備蓄を使ったときや、ホームの「足りない分を買い足しリストへ」でここに入ります</div>`;
   const row=s=>{const tg=!s.done&&shopTarget(s);return `<div class="ck ${s.done?"on":""}" style="background:var(--card);border-radius:16px;padding:12px 14px;margin-bottom:8px;border:none;box-shadow:var(--shadow2)"><span class="box" onclick="toggleShop('${s.id}')">${ic("check")}</span><div class="t" onclick="toggleShop('${s.id}')">${esc(s.name)}${s.qty?` <span class="badge p">${fmtN(s.qty)}${esc(s.unit||"")}</span>`:""}${tg?`<small>買ったら「備蓄へ」で登録</small>`:""}</div>${tg?`<button class="btn sec sm" style="flex:none" onclick="shopToStock('${s.id}')">備蓄へ</button>`:""}<button class="del" onclick="delShop('${s.id}')" aria-label="削除">${ic("x")}</button></div>`;};
   if(open.length)html+=`<div class="sec-head"><h3>買うもの</h3><span class="cnt">${open.length}</span></div>`+open.map(row).join("");
   if(done.length)html+=`<div class="sec-head"><h3>買った</h3><button class="link" onclick="clearShopDone()">まとめて消す</button></div>`+done.map(row).join("");
   return html;
 }
+function shopText(){return "【買い足しリスト】そなえ帳\n"+S.shop.filter(s=>!s.done).map(s=>`・${s.name}${s.qty?` ×${fmtN(s.qty)}${s.unit||""}`:""}`).join("\n");}
+function shareShop(){if(!S.shop.some(s=>!s.done)){toast("買うものがありません","info");return;}shareText(shopText(),"買い足しリスト");}
 function addShopFromInput(){const v=$("shopIn").value.trim();if(!v)return;S.shop.unshift({id:uid(),name:v,done:false});save();haptic("LIGHT");render();setTimeout(()=>{const i=$("shopIn");if(i)i.focus();},50);}
 function toggleShop(id){const s=S.shop.find(x=>x.id===id);if(!s)return;s.done=!s.done;save();haptic(s.done?"ok":"LIGHT");render();}
 function delShop(id){const s=S.shop.find(x=>x.id===id);if(!s)return;const u=snap();S.shop=S.shop.filter(x=>x.id!==id);save();render();toast(`「${s.name}」をリストから外しました`,"x",{snap:u});}
@@ -1053,22 +1190,34 @@ function sheetItem(id){
 
 let addCat="all",addQ="";
 function sheetAdd(cat){
-  addCat=cat||"all";addQ="";
-  openSheet(`<h2>${ic("plus")}備蓄を追加</h2><p class="sub">プリセットから選ぶか、下の「自分で入力」から</p>
+  addCat=cat||"all";addQ="";addMulti=false;addCounts={};
+  openSheet(`<h2>${ic("plus")}備蓄を追加</h2><p class="sub">プリセットから選ぶか、下の「自分で入力」から。「まとめて」なら、押した回数がそのまま数になります</p>
+  <div class="mini" id="addMode"><button class="on" onclick="setAddMode(false)">1つずつ</button><button onclick="setAddMode(true)">まとめて</button></div>
   <div class="search">${ic("search")}<input id="addQ" placeholder="名前で探す（例：水、缶詰）" oninput="addQ=this.value;renderPresets()"></div>
   <div class="chips" id="addChips" style="margin-top:10px"></div>
   <div id="presetGrid" class="preset-grid"></div>
-  <button class="btn ghost" style="margin-top:14px" onclick="sheetForm(null)">${ic("edit")}自分で入力して追加</button>`);
+  <button class="btn ghost" style="margin-top:14px" onclick="sheetForm(null)">${ic("edit")}自分で入力して追加</button>
+  <div class="bulkbar hidden" id="bulkBar"></div>`);
   renderPresets();
 }
+function setAddMode(m){addMulti=m;document.querySelectorAll("#addMode button").forEach((b,i)=>b.classList.toggle("on",(i===1)===m));haptic("LIGHT");renderPresets();renderBulkBar();}
+function decPreset(i,ev){ev.stopPropagation();addCounts[i]=Math.max(0,(addCounts[i]||0)-1);if(!addCounts[i])delete addCounts[i];haptic("LIGHT");renderPresets();renderBulkBar();}
+function renderBulkBar(){const b=$("bulkBar");if(!b)return;const ks=Object.keys(addCounts),n=ks.reduce((a,k)=>a+addCounts[k],0);b.classList.toggle("hidden",!addMulti);
+  b.innerHTML=addMulti?`<span>${ks.length?`${ks.length}品・${n}個を選択中`:"追加する品をタップ（2回押すと2個）"}</span><button class="btn pri sm" ${ks.length?"":"disabled"} onclick="saveBulkAdd()">${ic("plus")}まとめて追加</button>`:"";}
+/* まとめて追加: 期限は空で入れ、すぐに「期限をまとめて登録」へ（パッケージの日付を入れてもらう） */
+function saveBulkAdd(){const ks=Object.keys(addCounts);if(!ks.length)return;const u=snap();
+  ks.forEach(k=>{const p=PRESETS[+k];S.items.push({id:uid(),added:Date.now(),name:p[0],cat:p[1],unit:p[2],per:p[3],qty:addCounts[k],exp:"",place:p[5],memo:""});S.stats.added++;});
+  addCounts={};addMulti=false;save();haptic("ok");render();
+  toast(`${ks.length}品を追加しました`,"check",{snap:u});
+  if(S.items.some(needsExp))sheetBulkExp();else closeSheet();}
 function renderPresets(){
   const cats=activeCats();
   $("addChips").innerHTML=`<button class="chip ${addCat==="all"?"on":""}" onclick="addCat='all';renderPresets()">すべて</button>`+cats.map(c=>`<button class="chip ${addCat===c.id?"on":""}" onclick="addCat='${c.id}';renderPresets()">${ic(c.ic)}${c.name}</button>`).join("");
   const q=addQ.trim();const act=new Set(cats.map(c=>c.id));
   const list=PRESETS.map((p,i)=>({p,i})).filter(({p})=>act.has(p[1])&&(addCat==="all"||p[1]===addCat)&&(!q||p[0].includes(q)));
-  $("presetGrid").innerHTML=list.length?list.map(({p,i})=>{const c=CAT[p[1]];const has=S.items.some(it=>it.name===p[0]);return `<button class="preset ${has?"on":""}" onclick="pickPreset(${i})"><span class="pic cat-c${c.c}">${ic(c.ic)}</span>${esc(p[0])}<small>${has?"登録済み・追加":p[3]?`1${p[2]}=${p[3]}${c.unit}`:p[4]?`目安${p[4]>=12?Math.round(p[4]/12)+"年":p[4]+"か月"}`:"期限なし"}</small></button>`;}).join(""):`<div class="empty" style="grid-column:1/-1;padding:20px"><b>見つかりません</b>「自分で入力」から追加できます</div>`;
+  $("presetGrid").innerHTML=list.length?list.map(({p,i})=>{const c=CAT[p[1]];const has=S.items.some(it=>it.name===p[0]),n=addMulti?(addCounts[i]||0):0;return `<button class="preset ${(addMulti?n:has)?"on":""}" onclick="pickPreset(${i})">${n?`<span class="pcnt">${n}</span><span class="pminus" role="button" aria-label="1つ減らす" onclick="decPreset(${i},event)">${ic("minus")}</span>`:""}<span class="pic cat-c${c.c}">${ic(c.ic)}</span>${esc(p[0])}<small>${has?"登録済み・追加":p[3]?`1${p[2]}=${p[3]}${c.unit}`:p[4]?`目安${p[4]>=12?Math.round(p[4]/12)+"年":p[4]+"か月"}`:"期限なし"}</small></button>`;}).join(""):`<div class="empty" style="grid-column:1/-1;padding:20px"><b>見つかりません</b>「自分で入力」から追加できます</div>`;
 }
-function pickPreset(i){const p=PRESETS[i];sheetForm(null,{name:p[0],cat:p[1],unit:p[2],per:p[3],exp:p[4]?addMonths(p[4]):"",place:p[5]});}
+function pickPreset(i){if(addMulti){addCounts[i]=(addCounts[i]||0)+1;haptic("LIGHT");renderPresets();renderBulkBar();return;}const p=PRESETS[i];sheetForm(null,{name:p[0],cat:p[1],unit:p[2],per:p[3],exp:p[4]?addMonths(p[4]):"",place:p[5]});}
 function sheetForm(it,pre){
   pre=pre||{};const isNew=!it;
   const v=Object.assign({name:"",cat:stockCat!=="all"?stockCat:"food",qty:1,unit:"個",per:0,exp:"",place:"",memo:""},it||{});
@@ -1126,7 +1275,7 @@ function saveBulkExp(){
 /* ---------- チェック ---------- */
 function renderCheck(){
   const total=CHECKLISTS.reduce((a,l)=>a+checkItems(l).length,0),done=CHECKLISTS.reduce((a,l)=>a+checkItems(l).filter(i=>(S.checks[l.id]||{})[i.key]).length,0);
-  $("s-check").innerHTML=`<div class="card" style="padding:14px 16px"><div class="bar-top"><span>全体の進み具合</span><span>${done} / ${total} 項目</span></div><div class="bar" style="height:10px"><i class="g" data-w="${total?Math.round(done/total*100):0}"></i></div></div>
+  $("s-check").innerHTML=`<div class="card wide" style="padding:14px 16px"><div class="bar-top"><span>全体の進み具合</span><span>${done} / ${total} 項目</span></div><div class="bar" style="height:10px"><i class="g" data-w="${total?Math.round(done/total*100):0}"></i></div></div>
   ${CHECKLISTS.map((l,i)=>{const p=checkPct(l),n=checkItems(l).length,d=Math.round(p*n);return `<div class="card cl-card" style="animation-delay:${i*.05}s" onclick="sheetChecklist('${l.id}')"><div class="cl-top"><span class="cl-ic cat-c${l.c}">${ic(l.ic)}</span><div class="cl-body"><b>${l.name}</b><small>${esc(l.desc)}</small></div><span class="pctn">${Math.round(p*100)}<span style="font-size:12px">%</span></span></div><div class="bar"><i class="${p>=1?"g":""}" data-w="${Math.round(p*100)}"></i></div><p class="muted small" style="margin-top:8px">${d} / ${n} 項目 ${p>=1?"・完了":""}</p></div>`;}).join("")}
   <p class="muted small" style="padding:4px 8px">世帯設定（乳幼児・高齢者・ペット）に応じて項目が増えます。自分の項目も追加できます。</p>`;
   requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll("#s-check .bar i").forEach(b=>b.style.width=b.dataset.w+"%")));
@@ -1146,6 +1295,7 @@ function delCustom(lid,key){const u=snap();S.custom[lid]=(S.custom[lid]||[]).fil
 let whistleOn=false,audioCtx=null,whistleNodes=null;
 function renderSos(){
   $("s-sos").innerHTML=`<div class="sos-hero"><h2>${ic("siren")} 落ち着いて、順番に。</h2><p>この画面の機能はすべて通信なしで動きます。まず安全を確保し、それから連絡と情報を。</p></div>
+  ${safetyCard()}
   <div class="tools big" style="margin-bottom:14px">
     <button class="tool" onclick="openLight()"><span class="tic cat-c4">${ic("light")}</span><div>ライト<small>画面全体を白く・SOS点滅</small></div></button>
     <button class="tool" id="whistleBtn" onclick="toggleWhistle()"><span class="tic cat-c5">${ic("whistle")}</span><div>ホイッスル<small>大音量で居場所を知らせる</small></div></button>
@@ -1162,6 +1312,31 @@ function renderSos(){
   <p class="muted small" style="padding:0 8px 8px">行動ガイドは一般的な目安です。実際の避難は自治体や気象庁など公的機関の情報を優先してください。</p>`;
   const wb=$("whistleBtn");if(wb&&whistleOn)wb.querySelector(".tic").style.animation="pulse 1s infinite";
 }
+/* ---------- 家族の安否: 一人ずつ「無事・けが・連絡なし」と居場所を記録する（災害メモにも時刻つきで残す） ---------- */
+const SAFE_ST={ok:["無事","ok"],hurt:["けが","warn"],none:["連絡なし","bad"]};
+const hm=ts=>{const d=new Date(ts);return `${d.getMonth()+1}/${d.getDate()} ${pad(d.getHours())}:${pad(d.getMinutes())}`;};
+const avatar=(f,i)=>`<span class="av" style="background:${AVC[i%AVC.length]}">${esc(givenName(f.name).slice(0,1))}</span>`;
+function safetyCard(){
+  if(!S.family.length)return `<div class="card saf-card" onclick="sheetFamilyForm('')"><h3>${ic("users")}家族の安否<span class="more">家族を登録 ${ic("chevr")}</span></h3><p class="muted small" style="margin-top:6px">家族カードを登録すると、ここで一人ずつ「無事」を記録できます</p></div>`;
+  const st=f=>(S.safety[f.id]||{}).st,ok=S.family.filter(f=>st(f)==="ok").length,any=S.family.some(f=>st(f));
+  return `<div class="card saf-card" onclick="sheetSafety()"><h3>${ic("users")}家族の安否<span class="more">${any?`${ok} / ${S.family.length}人 無事`:"記録する"} ${ic("chevr")}</span></h3><div class="saf-avs">${S.family.map((f,i)=>{const t=SAFE_ST[st(f)];return `<span class="saf-av ${t?t[1]:""}">${avatar(f,i)}<b>${esc(givenName(f.name))}</b><small>${t?t[0]:"未確認"}</small></span>`;}).join("")}</div></div>`;
+}
+function safetyRow(f,i){const s=S.safety[f.id]||{};
+  return `<div class="saf-row" id="sr-${f.id}"><div class="saf-top">${avatar(f,i)}<div class="fb"><b>${esc(f.name)}${f.rel?` <span class="badge gray">${esc(f.rel)}</span>`:""}</b><small>${s.st?`${SAFE_ST[s.st][0]}・${hm(s.ts)}${s.place?`・${esc(s.place)}`:""}`:"まだ確認していません"}</small></div>${f.phone?`<a href="tel:${esc(f.phone.replace(/[^\d+]/g,""))}" aria-label="${esc(f.name)}に発信">${ic("phone")}</a>`:""}</div>
+  <div class="saf-btns">${Object.entries(SAFE_ST).map(([k,[l,c]])=>`<button class="saf-b ${c}${s.st===k?" on":""}" onclick="setSafety('${f.id}','${k}')">${l}</button>`).join("")}</div>
+  <input class="saf-place" placeholder="いる場所（任意。例：〇〇小学校）" value="${esc(s.place||"")}" onchange="setSafetyPlace('${f.id}',this.value)" aria-label="${esc(f.name)}のいる場所"></div>`;}
+function sheetSafety(){
+  if(!S.family.length){sheetFamilyForm("");return;}
+  openSheet(`<h2>${ic("users")}家族の安否</h2><p class="sub">確認できた人から記録します。記録は時刻つきで災害メモにも残ります</p>
+  ${S.family.map(safetyRow).join("")}
+  <div class="btn-row"><button class="btn ghost" onclick="shareText(safetyText(),'家族の安否')">${ic("share")}安否を送る</button><button class="btn ghost" onclick="resetSafety()">${ic("refresh")}最初から</button></div>`);
+}
+function setSafety(id,st){const i=S.family.findIndex(x=>x.id===id);if(i<0)return;const f=S.family[i],cur=S.safety[id]||{};
+  S.safety[id]={st,ts:Date.now(),place:cur.place||""};S.notes.push({ts:Date.now(),text:`${f.name}：${SAFE_ST[st][0]}${cur.place?`（${cur.place}）`:""}`});
+  save();haptic(st==="ok"?"ok":"HEAVY");const el=$("sr-"+id);if(el)el.outerHTML=safetyRow(f,i);if(tab==="sos")renderSos();}
+function setSafetyPlace(id,v){const s=S.safety[id]||{st:"",ts:0};s.place=v.trim();S.safety[id]=s;save();if(tab==="sos")renderSos();}
+function resetSafety(){if(!confirm("家族の安否の記録を、全員「未確認」に戻しますか？（災害メモは残ります）"))return;S.safety={};save();sheetSafety();if(tab==="sos")renderSos();}
+function safetyText(){return "【家族の安否】"+hm(Date.now())+" 時点\n"+S.family.map(f=>{const s=S.safety[f.id]||{};return `・${f.name}：${s.st?SAFE_ST[s.st][0]:"未確認"}${s.place?`（${s.place}）`:""}${s.st&&s.ts?` ${hm(s.ts)}`:""}`;}).join("\n");}
 /* 備蓄の配分: 救援・復旧までの日数で割って、いまの備蓄で1日に使える量を出す（期限切れは除く） */
 function sheetRation(){
   if(!rationDays)rationDays=S.hh.days;const D=rationDays,h=HH(),tc=trackedCats();
@@ -1291,9 +1466,11 @@ function toggleWhistle(){
 function stopWhistle(){if(!whistleNodes)return;const n=whistleNodes;try{n.g.gain.setTargetAtTime(0.0001,audioCtx.currentTime,0.03);setTimeout(()=>{try{n.o1.stop();n.o2.stop();n.lfo.stop();}catch(e){}},150);clearInterval(n.sw);}catch(e){}whistleNodes=null;whistleOn=false;if(tab==="sos")renderSos();}
 /* 家族カード */
 const AVC=["#2E86DE","#E8791D","#8E5BD6","#16A34A","#DE3B6A","#0E7C6B","#E5A700","#5B6B78"];
+/* 「清武 太郎」→「太郎」。家族は名字が同じことが多いので、丸の中と安否の一覧は下の名前で見分ける */
+const givenName=n=>{const p=String(n||"").trim().split(/[\s　]+/).filter(Boolean);return p.length?p[p.length-1]:"?";};
 function sheetFamily(){
   openSheet(`<h2>${ic("idcard")}家族カード</h2><p class="sub">名前・血液型・持病・連絡先。避難先や救護で聞かれる情報をまとめておきます</p>
-  ${S.family.length?S.family.map((f,i)=>`<div class="fam" onclick="sheetFamilyForm('${f.id}')"><span class="av" style="background:${AVC[i%AVC.length]}">${esc((f.name||"?").slice(0,1))}</span><div class="fb"><b>${esc(f.name||"（名前なし）")}${f.rel?` <span class="badge gray">${esc(f.rel)}</span>`:""}${f.blood?` <span class="badge bad">${esc(f.blood)}型</span>`:""}</b><small>${esc([f.allergy&&"アレルギー:"+f.allergy,f.meds&&"薬:"+f.meds,f.memo].filter(Boolean).join(" ／ ")||"タップして詳細を入力")}</small></div>${f.phone?`<a href="tel:${esc(f.phone.replace(/[^\d+]/g,""))}" onclick="event.stopPropagation()" aria-label="発信">${ic("phone")}</a>`:""}</div>`).join(""):`<div class="empty" style="padding:22px"><div class="eic">${ic("users")}</div><b>まだ登録がありません</b>自分と家族を登録しておきましょう</div>`}
+  ${S.family.length?S.family.map((f,i)=>`<div class="fam" onclick="sheetFamilyForm('${f.id}')">${avatar(f,i)}<div class="fb"><b>${esc(f.name||"（名前なし）")}${f.rel?` <span class="badge gray">${esc(f.rel)}</span>`:""}${f.blood?` <span class="badge bad">${esc(f.blood)}型</span>`:""}</b><small>${esc([f.allergy&&"アレルギー:"+f.allergy,f.meds&&"薬:"+f.meds,f.memo].filter(Boolean).join(" ／ ")||"タップして詳細を入力")}</small></div>${f.phone?`<a href="tel:${esc(f.phone.replace(/[^\d+]/g,""))}" onclick="event.stopPropagation()" aria-label="発信">${ic("phone")}</a>`:""}</div>`).join(""):`<div class="empty" style="padding:22px"><div class="eic">${ic("users")}</div><b>まだ登録がありません</b>自分と家族を登録しておきましょう</div>`}
   <button class="btn sec" style="margin-top:8px" onclick="sheetFamilyForm('')">${ic("plus")}家族を追加</button>
   <div class="btn-row"><button class="btn ghost" onclick="sheetPaper()">${ic("clip")}紙に残す</button>${S.family.length?`<button class="btn ghost" onclick="shareFamily()">${ic("share")}テキストで共有</button>`:""}</div>
   <p class="muted small" style="margin-top:12px">この情報は端末の中にだけ保存され、外部には送信されません。</p>`);
@@ -1306,8 +1483,8 @@ function sheetFamilyForm(id){
   <label class="f">アレルギー</label><input id="ffAl" value="${esc(f.allergy)}" placeholder="例：そば、ペニシリン"><label class="f">持病・常用薬</label><input id="ffMeds" value="${esc(f.meds)}" placeholder="例：高血圧（アムロジピン）"><label class="f">メモ</label><input id="ffMemo" value="${esc(f.memo)}" placeholder="かかりつけ医、勤務先・学校 など">
   <div class="btn-row">${id?`<button class="btn danger" style="flex:0 0 auto;width:auto" onclick="delFamily('${id}')" aria-label="削除">${ic("trash")}</button>`:""}<button class="btn pri" onclick="saveFamily('${id}')">保存する</button></div>`);
 }
-function saveFamily(id){const d={name:$("ffName").value.trim(),rel:$("ffRel").value.trim(),blood:$("ffBlood").value,phone:$("ffPhone").value.trim(),allergy:$("ffAl").value.trim(),meds:$("ffMeds").value.trim(),memo:$("ffMemo").value.trim()};if(!d.name){toast("名前を入力してください","alert");return;}if(id)Object.assign(S.family.find(x=>x.id===id),d);else S.family.push(Object.assign({id:uid()},d));save();haptic("ok");sheetFamily();if(tab==="home")renderHome();}
-function delFamily(id){const f=S.family.find(x=>x.id===id);if(!f)return;const u=snap();S.family=S.family.filter(x=>x.id!==id);save();haptic("HEAVY");sheetFamily();toast(`${f.name||"家族"}を削除しました`,"trash",{snap:u,after:sheetFamily});}
+function saveFamily(id){const d={name:$("ffName").value.trim(),rel:$("ffRel").value.trim(),blood:$("ffBlood").value,phone:$("ffPhone").value.trim(),allergy:$("ffAl").value.trim(),meds:$("ffMeds").value.trim(),memo:$("ffMemo").value.trim()};if(!d.name){toast("名前を入力してください","alert");return;}if(id)Object.assign(S.family.find(x=>x.id===id),d);else S.family.push(Object.assign({id:uid()},d));save();haptic("ok");sheetFamily();if(tab==="home")renderHome();else if(tab==="sos")renderSos();}
+function delFamily(id){const f=S.family.find(x=>x.id===id);if(!f)return;const u=snap();S.family=S.family.filter(x=>x.id!==id);delete S.safety[id];save();haptic("HEAVY");sheetFamily();if(tab==="sos")renderSos();toast(`${f.name||"家族"}を削除しました`,"trash",{snap:u,after:sheetFamily});}
 function familyText(){return "【家族カード】\n"+S.family.map(f=>`■ ${f.name}${f.rel?`（${f.rel}）`:""}\n${[f.blood&&"血液型:"+f.blood+"型",f.phone&&"電話:"+f.phone,f.allergy&&"アレルギー:"+f.allergy,f.meds&&"持病・薬:"+f.meds,f.memo].filter(Boolean).join("\n")}`).join("\n\n")+(S.meet.p1||S.meet.shelter?`\n\n【集合場所】${[S.meet.p1,S.meet.p2].filter(Boolean).join(" ／ ")}\n【避難所】${S.meet.shelter}`:"");}
 function shareFamily(){shareText(familyText());}
 async function shareText(t,title){
@@ -1445,7 +1622,7 @@ function finishOb(skip){
   if(q.get("group"))stockGroup=q.get("group");
   if(q.get("tab")&&S.setup.done)showTab(q.get("tab"));
   if(q.get("ob")==="1")startOnboarding();
-  if(q.get("open")&&S.setup.done){const o=q.get("open");setTimeout(()=>{({family:sheetFamily,msg:sheetMsg,add:sheetAdd,score:sheetScore,meet:sheetMeet,notes:sheetNotes,bag:()=>sheetChecklist("bag"),item:()=>{const it=S.items.find(i=>i.name==="カップ麺")||S.items[0];it&&sheetItem(it.id);},light:openLight,guide:()=>{const g=document.querySelector("#g-quake");g&&g.classList.add("open");},ration:sheetRation,paper:sheetPaper,bulk:sheetBulkExp,papercard:()=>{const c=paperCanvas();c.style.cssText="position:fixed;left:0;top:0;width:1240px;height:1754px;z-index:999;background:#fff";document.body.appendChild(c);}})[o]?.();},200);}
+  if(q.get("open")&&S.setup.done){const o=q.get("open");setTimeout(()=>{({family:sheetFamily,msg:sheetMsg,add:sheetAdd,score:sheetScore,meet:sheetMeet,notes:sheetNotes,bag:()=>sheetChecklist("bag"),item:()=>{const it=S.items.find(i=>i.name==="カップ麺")||S.items[0];it&&sheetItem(it.id);},light:openLight,guide:()=>{const g=document.querySelector("#g-quake");g&&g.classList.add("open");},ration:sheetRation,paper:sheetPaper,bulk:sheetBulkExp,inspect:()=>{startInspect();if(insp){insp.step=Math.min(2,insp.places.length);sheetInspect();}},safety:()=>{if(SHOT){const f=S.family,t=Date.now();if(f[0])S.safety[f[0].id]={st:"ok",ts:t-600000,place:"自宅"};if(f[1])S.safety[f[1].id]={st:"ok",ts:t-300000,place:"〇〇株式会社"};if(f[3])S.safety[f[3].id]={st:"hurt",ts:t-120000,place:"自宅（足をくじいた）"};renderSos();}sheetSafety();},addmulti:()=>{sheetAdd();setAddMode(true);[0,0,8,8,8,31].forEach(i=>pickPreset(i));},papercard:()=>{const c=paperCanvas();c.style.cssText="position:fixed;left:0;top:0;width:1240px;height:1754px;z-index:999;background:#fff";document.body.appendChild(c);}})[o]?.();},200);}
   document.addEventListener("visibilitychange",()=>{if(!document.hidden&&S.setup.done)render();});
   window.addEventListener("keydown",e=>{if(e.key==="Escape"){closeSheet();closeLight();}});
   if("serviceWorker" in navigator&&!NATIVE&&location.protocol.startsWith("http")){try{navigator.serviceWorker.register("sw.js");}catch(e){}}
