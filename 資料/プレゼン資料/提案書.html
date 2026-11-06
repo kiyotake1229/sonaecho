@@ -141,6 +141,14 @@ footer{padding-block:30px;color:var(--ink2);font-size:13px;border-top:1px solid 
 .news b{font-size:12px;letter-spacing:.08em;color:var(--teal);margin-right:4px}
 .news span{background:var(--teal-l);color:var(--ink);font-weight:700;padding:4px 10px;border-radius:20px}
 .shot.a4 img{background:#fff}
+/* v1.2 */
+.news.old{margin-top:8px;opacity:.75}
+.news.old span{background:var(--paper2)}
+.wideshot{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;align-items:center;background:var(--paper);border-radius:22px;padding:18px;box-shadow:var(--shadow);border:1px solid var(--line)}
+.wideshot img{border-radius:12px;border:1px solid var(--line)}
+.wideshot h3{font-size:20px;margin-bottom:8px}
+.wideshot p{font-size:14.5px;color:var(--ink2)}
+@media (max-width:860px){.wideshot{grid-template-columns:1fr}}
 @media print{
   @page{size:A4 landscape;margin:9mm 12mm}
   html,body{background:#fff!important}
@@ -153,10 +161,12 @@ footer{padding-block:30px;color:var(--ink2);font-size:13px;border-top:1px solid 
   .sh{break-after:avoid;margin-bottom:16px}
   .diff{padding-block:8px}
   .shots .shot{width:170px}
-  .gal{grid-template-columns:repeat(4,116px);justify-content:center;gap:12px 22px}
+  .gal{grid-template-columns:repeat(8,108px);justify-content:center;gap:14px 12px}
   .gal .shot figcaption{font-size:11px;padding:6px 6px 7px;line-height:1.4}
+  .wideshot{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);padding:12px;gap:18px}
+  .wideshot img{max-height:300px;width:auto;margin:0 auto}
   .step{padding:10px 16px}
-  .steps{gap:8px}
+  .steps{gap:8px 14px;grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,auto);grid-auto-flow:column}
   .callout{margin-top:12px;padding:12px 16px}
   .shot:hover{transform:none}
   footer{break-before:avoid}
@@ -176,7 +186,7 @@ footer{padding-block:30px;color:var(--ink2);font-size:13px;border-top:1px solid 
 <div class="wrap">
 <header class="bar">
   <div class="brand"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#0E7C6B"/><path d="M256 92 L372 136 V244 C372 322 322 384 256 420 C190 384 140 322 140 244 V136 Z" fill="#fff"/><path d="M205 258 L241 294 L312 214" fill="none" stroke="#0E7C6B" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/></svg>そなえ帳</div>
-  <div class="meta"><span>宛先 <b>岩崎さん</b></span><span>差出 <b>清武</b></span><span>2026年9月23日（v1.1）</span><span>自主企画アプリの提案</span></div>
+  <div class="meta"><span>宛先 <b>岩崎さん</b></span><span>差出 <b>清武</b></span><span>2026年11月6日（v1.2）</span><span>自主企画アプリの提案</span></div>
 </header>
 
 <div class="hero">
@@ -189,7 +199,8 @@ footer{padding-block:30px;color:var(--ink2);font-size:13px;border-top:1px solid 
       <div class="fact"><b class="num">146</b><span>タップで登録できる備蓄プリセット</span></div>
       <div class="fact"><b>圏外OK</b><span>全機能が通信なしで動作</span></div>
     </div>
-    <div class="news"><b>9/23 改善</b><span>何日もつか</span><span>次にやること</span><span>備蓄の配分</span><span>紙に残す防災カード</span><span>期限のまとめ登録</span></div>
+    <div class="news"><b>11/6 v1.2</b><span>置き場所ごとの点検</span><span>家族の安否</span><span>検索・まとめて追加</span><span>買い足しリストを送る</span><span>iPadで2列</span><span>App Store 申請の準備</span></div>
+    <div class="news old"><b>9/23 v1.1</b><span>何日もつか</span><span>次にやること</span><span>備蓄の配分</span><span>紙に残す防災カード</span><span>期限のまとめ登録</span></div>
   </div>
   <div class="phone"><img src="screenshots/home.png" alt="ホーム画面。いまの備蓄で約1.5日、簡易トイレが先に尽きる。次にやることに、飲料水をあと9L・簡易トイレをあと30回・持ち出し袋" width="780" height="1688"></div>
 </div>
@@ -210,11 +221,11 @@ footer{padding-block:30px;color:var(--ink2);font-size:13px;border-top:1px solid 
     <div class="shots"><figure class="shot"><img src="screenshots/score.png" alt="そなえ度の内訳。分類ごとに何日もつかのバー"><figcaption>何日もつか（内訳）</figcaption></figure><figure class="shot"><img src="screenshots/onboarding.png" alt="初回設定の画面"><figcaption>初回は3画面で完了</figcaption></figure></div>
   </div>
   <div class="diff">
-    <div class="txt"><h3>期限切れを出さない設計</h3><p>期限は「今日から1年・3年・5年」のボタンと、まとめて登録で素早く入ります。「1つ使った」で買い足しリストへ、買ったら「備蓄へ」。期限が違う分は別の行で管理し、使いきった古い行は自動で片付きます。期限切れは必要量に数えないので、数字がごまかされません。</p><div class="pt"><span class="pill">期限順の一覧</span><span class="pill">期限ごとに別の行</span><span class="pill">N日前に通知</span><span class="pill">元に戻す</span></div></div>
-    <div class="shots"><figure class="shot"><img src="screenshots/exp.png" alt="期限順の備蓄一覧"><figcaption>期限順</figcaption></figure><figure class="shot"><img src="screenshots/item.png" alt="備蓄の詳細と『1個使った』ボタン"><figcaption>「1個使った」で買い足しへ</figcaption></figure></div>
+    <div class="txt"><h3>期限切れを出さない設計</h3><p>期限は「今日から1年・3年・5年」のボタンと、まとめて登録で素早く入ります。「1つ使った」で買い足しリストへ、買ったら「備蓄へ」。期限が違う分は別の行で管理し、使いきった古い行は自動で片付きます。期限切れは必要量に数えないので、数字がごまかされません。年2回の点検は、キッチン・押入れ・玄関…と<b>置き場所ごとに順番に確かめるだけ</b>（v1.2）。数を直す、期限切れを処分して買い足しへ、期限を入れる、がその場でできます。</p><div class="pt"><span class="pill">期限順の一覧</span><span class="pill">置き場所ごとの点検</span><span class="pill">N日前に通知</span><span class="pill">元に戻す</span></div></div>
+    <div class="shots"><figure class="shot"><img src="screenshots/exp.png" alt="期限順の備蓄一覧"><figcaption>期限順</figcaption></figure><figure class="shot"><img src="screenshots/inspect.png" alt="置き場所ごとの点検。押入れの品を丸でチェックし、数を−＋で直す"><figcaption>置き場所ごとの点検（v1.2）</figcaption></figure></div>
   </div>
   <div class="diff">
-    <div class="txt"><h3>平時と非常時を、ひとつのアプリで</h3><p>もしもの時は、救援まで何日もたせるかを選ぶと1日に使える量がわかる「備蓄の配分」と、家族の連絡先・集合場所・171の使い方・備蓄の置き場所をA4 1枚にまとめる「防災カード」。スマホの電池が切れても、紙なら家族全員が見られます。ライト・ホイッスル・安否連絡もすべて通信なしで動きます。</p><div class="pt"><span class="pill">3〜14日の配分</span><span class="pill">印刷・PDF・画像保存</span><span class="pill">SOSモールス点滅</span></div></div>
+    <div class="txt"><h3>平時と非常時を、ひとつのアプリで</h3><p>もしもの時は、救援まで何日もたせるかを選ぶと1日に使える量がわかる「備蓄の配分」と、家族の連絡先・集合場所・171の使い方・備蓄の置き場所をA4 1枚にまとめる「防災カード」。スマホの電池が切れても、紙なら家族全員が見られます。家族一人ずつの「無事・けが・連絡なし」と居場所を時刻つきで残す「家族の安否」（v1.2）、ライト・ホイッスル・安否連絡も、すべて通信なしで動きます。</p><div class="pt"><span class="pill">3〜14日の配分</span><span class="pill">印刷・PDF・画像保存</span><span class="pill">家族の安否</span><span class="pill">SOSモールス点滅</span></div></div>
     <div class="shots"><figure class="shot"><img src="screenshots/ration.png" alt="備蓄の配分。1日に使える量と目安との比較"><figcaption>備蓄の配分</figcaption></figure><figure class="shot a4"><img src="screenshots/paper-card.png" alt="わが家の防災カード（A4）。家族の連絡先、はぐれたら、つながらない時は、緊急の番号、備蓄の置き場所"><figcaption>紙に残す防災カード（A4）</figcaption></figure></div>
   </div>
 </section>
@@ -222,14 +233,15 @@ footer{padding-block:30px;color:var(--ink2);font-size:13px;border-top:1px solid 
 <section>
   <div class="sh"><span class="n">03</span><h2>画面</h2><p>サンプルデータ（4人世帯・子ども／高齢者／ペットあり）を読み込んだ状態です。</p></div>
   <div class="gal">
-    <figure class="shot"><img src="screenshots/sos.png" alt="もしもタブ。8つの道具と行動ガイド"><figcaption>もしもの道具箱</figcaption></figure>
-    <figure class="shot"><img src="screenshots/paper.png" alt="紙に残すシート"><figcaption>紙に残す（印刷・共有）</figcaption></figure>
+    <figure class="shot"><img src="screenshots/sos.png" alt="もしもタブ。家族の安否と道具、行動ガイド"><figcaption>もしもの道具箱</figcaption></figure>
+    <figure class="shot"><img src="screenshots/safety.png" alt="家族の安否。一人ずつ無事・けが・連絡なしと居場所を記録"><figcaption>家族の安否（v1.2）</figcaption></figure>
     <figure class="shot"><img src="screenshots/family.png" alt="家族カードのシート"><figcaption>家族カード</figcaption></figure>
-    <figure class="shot"><img src="screenshots/place.png" alt="備蓄を置き場所ごとに表示"><figcaption>置き場所ごとの一覧</figcaption></figure>
-    <figure class="shot"><img src="screenshots/add.png" alt="プリセットから追加"><figcaption>プリセットから追加</figcaption></figure>
+    <figure class="shot"><img src="screenshots/paper.png" alt="紙に残すシート"><figcaption>紙に残す（印刷・共有）</figcaption></figure>
+    <figure class="shot"><img src="screenshots/addmulti.png" alt="プリセットから、押した回数の数でまとめて追加"><figcaption>まとめて追加（v1.2）</figcaption></figure>
+    <figure class="shot"><img src="screenshots/place.png" alt="備蓄を置き場所ごとに表示。上に検索欄"><figcaption>置き場所ごと・検索</figcaption></figure>
     <figure class="shot"><img src="screenshots/bag.png" alt="非常持ち出し袋のチェックリスト"><figcaption>持ち出し袋（世帯で項目が変わる）</figcaption></figure>
-    <figure class="shot"><img src="screenshots/msg.png" alt="安否連絡の定型文"><figcaption>安否連絡の定型文</figcaption></figure>
     <figure class="shot"><img src="screenshots/dark.png" alt="ダークモードのホーム"><figcaption>ダークモード</figcaption></figure>
+    <figure class="wideshot"><img src="screenshots/ipad.png" alt="iPad（横向き）の備蓄の一覧。2列で表示" width="1376" height="1032"><div><span class="pill">v1.2</span><h3 style="margin-top:10px">iPad・パソコンでは2列表示</h3><p>大きい画面では一覧を2列にし、入力画面は中央に開きます。iPhone の画面を引き伸ばしただけにしない作りは、App Store の審査（最低限の機能・iPad 対応）でも有利です。App Store 用の iPad 13インチの画像も用意しました。</p></div></figure>
   </div>
 </section>
 
@@ -240,7 +252,7 @@ footer{padding-block:30px;color:var(--ink2);font-size:13px;border-top:1px solid 
     <tbody>
       <tr><td class="st">無料版（今回）</td><td>無料・広告なしで公開。防災の日（9/1）と3/11に合わせて露出。防災カードは話題づくりにも使える</td><td>レビューと利用状況の把握。ポートフォリオに生活実用の1本を加える</td></tr>
       <tr><td class="st">プラス（買い切り）</td><td>例：480円。バーコード登録、家族間のQRコード共有（通信なしのまま）、複数の備蓄場所（自宅・車・職場）、CSV書き出し</td><td>継続利用者からの回収。通信なしの方針を崩さずに拡張</td></tr>
-      <tr><td class="st">法人向け</td><td>企業・オフィスの備蓄管理モード（従業員数ベースの必要量、複数拠点、点検記録）</td><td>東京都は条例で事業者に3日分の備蓄を努力義務化。総務・防災担当の需要。自治体・保険会社・防災用品メーカーへのOEMも</td></tr>
+      <tr><td class="st">法人向け</td><td>企業・オフィスの備蓄管理モード（従業員数ベースの必要量、複数拠点、点検記録）。v1.2 の「置き場所ごとの点検」を、拠点・フロアごとの点検にそのまま広げられる</td><td>東京都は条例で事業者に3日分の備蓄を努力義務化。総務・防災担当の需要。自治体・保険会社・防災用品メーカーへのOEMも</td></tr>
     </tbody>
   </table></div>
 </section>
@@ -252,33 +264,34 @@ footer{padding-block:30px;color:var(--ink2);font-size:13px;border-top:1px solid 
     <div class="step"><div><b>ホーム：いまの備蓄で約1.5日</b><span>簡易トイレが先に尽きる。そなえ度78「あと少し」。リングをタップして分類ごとの日数を見せる</span></div></div>
     <div class="step"><div><b>次にやること：簡易トイレをあと30回 ＋7点</b><span>タップで「簡易トイレ 30回分」が買い足しリストへ。元に戻すも見せる</span></div></div>
     <div class="step"><div><b>備蓄 → 買い足し →「備蓄へ」→ 期限順</b><span>期限が違う分は別の行で登録。期限切れのカップ麺と30日以内の4点</span></div></div>
-    <div class="step"><div><b>もしも：備蓄の配分 → 紙に残す</b><span>7日もたせると水は1人1日1Lほど。防災カードは印刷した紙も見せる。ライトのSOS点滅</span></div></div>
+    <div class="step"><div><b>ホーム →「点検する」（v1.2）</b><span>押入れの品を丸でチェック、数を −＋ で直す。最後に「足りない分を買い足しリストへ」</span></div></div>
+    <div class="step"><div><b>もしも：家族の安否 → 備蓄の配分 → 紙に残す</b><span>2人を「無事」に（時刻つきで残る）。7日もたせると水は1人1日1Lほど。防災カードは印刷した紙も見せる</span></div></div>
     <div class="step hl"><div><b>機内モードにして、同じ操作をもう一度</b><span>すべて動く。ここが一番のポイント</span></div></div>
   </div>
   <div class="callout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><div>スマホで <a href="https://kiyotake1229.github.io/sonaecho/?demo=1">kiyotake1229.github.io/sonaecho/?demo=1</a> を開くと、最初からサンプル入りで起動します。「共有 → ホーム画面に追加」でアプリとして使えます（インストール不要・オフライン可）。</div></div>
 </section>
 
 <section>
-  <div class="sh"><span class="n">06</span><h2>現在の状態</h2><p>Web版は v1.1 で完成。iOSはXcodeのある環境でコマンドを2つ実行すれば開けます。</p></div>
+  <div class="sh"><span class="n">06</span><h2>現在の状態</h2><p>Web版は v1.2 で完成。iOSは申請に必要なものが揃い、Xcode 26 のある環境でコマンドを2つ実行すれば開けます。</p></div>
   <div class="status">
     <div class="card">
-      <div class="st-row"><span>Web版・PWA（v1.1.0）</span><span class="tag ok">完成・公開中</span></div>
-      <div class="st-row"><span>iOSプロジェクト（Capacitor 7）</span><span class="tag ok">構築済み</span></div>
-      <div class="st-row"><span>GitHub Actions でのiOSビルド確認</span><span class="tag ok">成功（9/23）</span></div>
-      <div class="st-row"><span>申請文面（説明・キーワード・カテゴリ）</span><span class="tag ok">v1.1を反映</span></div>
-      <div class="st-row"><span>開発の記録（docs/ #0001〜#0009）</span><span class="tag ok">作成済み</span></div>
+      <div class="st-row"><span>Web版・PWA（v1.2.0）</span><span class="tag ok">完成・公開中</span></div>
+      <div class="st-row"><span>iOSプロジェクト（Capacitor 7）</span><span class="tag ok">申請できる状態</span></div>
+      <div class="st-row"><span>iOSビルドと、iPhone・iPadのシミュレータでの起動確認（GitHub Actions）</span><span class="tag ok">成功（11/6）</span></div>
+      <div class="st-row"><span>申請文面・App Store用スクリーンショット（iPhone・iPad）</span><span class="tag ok">用意済み</span></div>
+      <div class="st-row"><span>開発の記録（docs/ #0001〜#0016）</span><span class="tag ok">作成済み</span></div>
     </div>
     <div class="card">
-      <div class="st-row"><span>Xcode環境で <code>npx cap sync ios</code>（pod install）</span><span class="tag todo">岩崎さん側</span></div>
+      <div class="st-row"><span>Xcode 26 の環境で <code>npm run sync</code>（本体のコピーと pod install）→ Archive</span><span class="tag todo">岩崎さん側</span></div>
       <div class="st-row"><span>実機確認（触覚・通知・共有・防災カードの保存）</span><span class="tag todo">残</span></div>
-      <div class="st-row"><span>App Store用スクリーンショット</span><span class="tag todo">残</span></div>
       <div class="st-row"><span>Apple Developer Program</span><span class="tag todo">社内</span></div>
-      <div class="st-row"><span>制作期間</span><span><b>v1.0 1日 ＋ 改善 1日</b></span></div>
+      <div class="st-row"><span>UIScene 対応（Xcode 27 が必須になる前に）</span><span class="tag todo">2027年春まで</span></div>
+      <div class="st-row"><span>制作期間</span><span><b>v1.0 1日 ＋ 改善 2日</b></span></div>
     </div>
   </div>
   <div class="grid3" style="margin-top:18px">
-    <div class="card"><h3 style="font-size:16px">審査（4.2）への備え</h3><p>完全オフライン・端末内保存・継続利用の設計に加え、ローカル通知・触覚・共有シート（文章と画像）を実装。備考欄の英文も用意済み。</p></div>
-    <div class="card"><h3 style="font-size:16px">プライバシー</h3><p>通信機能なし。備蓄・家族カード・メモ、防災カードの画像もすべて端末内で作成。App Store Connect では「データを収集しません」を選択。</p></div>
+    <div class="card"><h3 style="font-size:16px">審査（4.2）への備え</h3><p>完全オフライン・端末内保存・継続利用の設計に加え、ローカル通知・触覚・共有シート（文章と画像）・状態バーの制御を実装。iPad では2列表示。備考欄の英文も用意済み。</p></div>
+    <div class="card"><h3 style="font-size:16px">プライバシー</h3><p>通信機能なし。備蓄・家族カード・安否の記録・メモ、防災カードの画像もすべて端末内で作成。プライバシーマニフェスト同梱・暗号化の申告済み。App Store Connect では「データを収集しません」を選択。</p></div>
     <div class="card"><h3 style="font-size:16px">内容の根拠</h3><p>必要量は農水省・内閣府の公開情報（カセットボンベは1人1週間約6本）。行動ガイドは一般的な防災指針で、アプリ内に「公的機関の情報を優先」と明記。</p></div>
   </div>
 </section>
@@ -298,7 +311,7 @@ footer{padding-block:30px;color:var(--ink2);font-size:13px;border-top:1px solid 
   </div>
 </section>
 
-<footer><span>そなえ帳 v1.1.0 · 単一HTML約160KB · 外部ライブラリ・音源・画像ファイルなし</span><span>清武</span></footer>
+<footer><span>そなえ帳 v1.2.0 · 単一HTML約180KB · 外部ライブラリ・音源・画像ファイルなし</span><span>清武</span></footer>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>

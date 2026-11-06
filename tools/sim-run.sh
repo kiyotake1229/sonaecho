@@ -32,9 +32,8 @@ print("" if best is None else "|".join(best[1:]))
 }
 
 markers() { # 3つの出どころ（アプリの標準出力・システムのログ・アプリが書くファイル）から SC| の行を集める
-  local udid="$1" tag="$2" cache
-  cache="$(xcrun simctl get_app_container "$udid" "$BID" data 2>/dev/null)/Library/Caches/selfcheck.log"
-  cat "$OUT/$tag-console.log" "$OUT/$tag-system.log" "$cache" 2>/dev/null | grep -o 'SC|[A-Z]*|\{0,1\}[^"]*' | sed 's/[[:space:]]*$//' | awk '!s[$0]++'
+  local tag="$1"
+  cat "$OUT/$tag-console.log" "$OUT/$tag-system.log" "$DATA/Library/Caches/selfcheck.log" 2>/dev/null | grep -o 'SC|[A-Z]*|\{0,1\}[^"]*' | sed 's/[[:space:]]*$//' | awk '!s[$0]++'
 }
 
 for spec in "$@"; do
@@ -50,24 +49,30 @@ for spec in "$@"; do
     --cellularMode active --cellularBars 4 --batteryState charged --batteryLevel 100 >/dev/null 2>&1 || true
   xcrun simctl uninstall "$UDID" "$BID" >/dev/null 2>&1 || true
   xcrun simctl install "$UDID" "$APP" || { echo "::error::$TAG: インストールに失敗"; FAIL=1; continue; }
+  # アプリのデータの場所（毎回たずねると遅いので最初に1回だけ）。撮り終えた返事（ack-名前）もここに置く
+  DATA=""
+  for i in $(seq 1 50); do DATA="$(xcrun simctl get_app_container "$UDID" "$BID" data 2>/dev/null)"; [ -n "$DATA" ] && break; sleep 0.5; done
+  [ -n "$DATA" ] || { echo "::error::$TAG: アプリのデータの場所がわかりません"; FAIL=1; continue; }
+  mkdir -p "$DATA/Library/Caches"
   xcrun simctl spawn "$UDID" log stream --style compact --level debug --predicate 'process == "App"' > "$OUT/$TAG-system.log" 2>&1 &
   LSP=$!
   xcrun simctl launch --console-pty --terminate-running-process "$UDID" "$BID" > "$OUT/$TAG-console.log" 2>&1 &
   LP=$!
   SEEN=" "; DONE=0
-  for i in $(seq 1 900); do   # 0.2秒ごと、最大180秒
+  for i in $(seq 1 2400); do   # 0.2秒ごと、最大8分あまり（アプリは撮り終えた返事を待って次へ進むので、遅くても画面はずれない）
     sleep 0.2
-    M="$(markers "$UDID" "$TAG")"
+    M="$(markers "$TAG")"
     for n in $(printf '%s\n' "$M" | grep '^SC|SHOT|' | cut -d'|' -f3); do
       case "$SEEN" in *" $n "*) ;; *)
         xcrun simctl io "$UDID" screenshot --type=png "$OUT/$TAG-$n.png" >/dev/null 2>&1 && echo "  撮影: $n"
+        echo ok > "$DATA/Library/Caches/ack-$n"
         SEEN="$SEEN$n ";;
       esac
     done
     if printf '%s\n' "$M" | grep -q '^SC|DONE'; then DONE=1; break; fi
   done
   sleep 1
-  markers "$UDID" "$TAG" > "$OUT/$TAG-selfcheck.txt"
+  markers "$TAG" > "$OUT/$TAG-selfcheck.txt"
   kill "$LP" "$LSP" 2>/dev/null || true
   xcrun simctl terminate "$UDID" "$BID" >/dev/null 2>&1 || true
   xcrun simctl shutdown "$UDID" >/dev/null 2>&1 || true
@@ -78,6 +83,7 @@ for spec in "$@"; do
   for k in preferences filesystem save-to-preferences statusbar-dark layout; do
     grep -q "^SC|OK|$k" "$OUT/$TAG-selfcheck.txt" || { echo "::error::$TAG: $k の確認が通りません"; R="NG"; }
   done
+  if grep -q '^SC|INFO|shot-timeout' "$OUT/$TAG-selfcheck.txt"; then echo "::warning::$TAG: 撮り終えた返事が届かなかった画面があります（その画像は別の画面になっている可能性）"; fi
   if grep -q '^SC|ERR|' "$OUT/$TAG-selfcheck.txt"; then echo "::error::$TAG: 自己診断にエラーがあります"; grep '^SC|ERR|' "$OUT/$TAG-selfcheck.txt"; R="NG"; fi
   [ "$R" = OK ] || FAIL=1
   echo "| $NAME (iOS $IOS) | $R |$SEEN|" >> "$SUMMARY"

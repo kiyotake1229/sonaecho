@@ -1,7 +1,9 @@
 /* そなえ帳: iOS シミュレータでの自己診断と撮影の段取り（GitHub Actions 専用）
    .github/workflows/ios-sim-check.yml が www/index.html の </body> の前に入れる。リポジトリの index.html には入らない。
    結果は1行ずつ「SC|種類|内容」で console とアプリのキャッシュ（Library/Caches/selfcheck.log）に書く。tools/sim-run.sh が読む。
-     SC|INFO|…  情報   SC|OK|…  確認できた   SC|ERR|…  失敗   SC|SHOT|名前  この画面を撮ってよい   SC|DONE  終わり */
+     SC|INFO|…  情報   SC|OK|…  確認できた   SC|ERR|…  失敗   SC|SHOT|名前  この画面を撮ってよい   SC|DONE  終わり
+   撮影は「合図 → 撮り終えた返事を待つ → 次の画面」の順。sim-run.sh が撮り終えると Library/Caches/ack-名前 を置く。
+   （CI の Mac は遅く、合図を拾うのが数十秒遅れることがあるため。返事を待たないと、後の画面をまとめて撮ってしまう） */
 (function(){
   const lines=[];
   const P=()=>(window.Capacitor&&window.Capacitor.Plugins)||{};
@@ -11,6 +13,8 @@
   window.addEventListener("error",e=>log("ERR","js "+(e.message||e)));
   window.addEventListener("unhandledrejection",e=>log("ERR","promise "+((e.reason&&e.reason.message)||e.reason)));
   const wait=ms=>new Promise(r=>setTimeout(r,ms));
+  /* 撮影の合図を出し、撮り終えた返事（ack-名前 のファイル）が来るまで待つ。2分来なければ記録だけして進む */
+  async function shot(name){log("SHOT",name);const t0=Date.now();while(Date.now()-t0<120000){try{await P().Filesystem.readFile({path:"ack-"+name,directory:"CACHE",encoding:"utf8"});return;}catch(e){}await wait(400);}log("INFO","shot-timeout "+name);}
   async function check(name,fn){try{const v=await fn();log("OK",name+(v!==undefined?" "+v:""));}catch(e){log("ERR",name+" "+((e&&e.message)||e));}}
   window.addEventListener("load",async()=>{
     await wait(2500);
@@ -45,7 +49,7 @@
     if(has("sheetSafety"))steps.push(["safety",()=>{closeSheet();showTab("sos");const f=S.family;["ok","ok","","hurt"].forEach((st,i)=>{if(st&&f[i])setSafety(f[i].id,st);});sheetSafety();}]);
     if(has("setAddMode"))steps.push(["addmulti",()=>{closeSheet();stockSeg="list";showTab("stock");sheetAdd();setAddMode(true);[0,0,8,8,8,31].forEach(i=>pickPreset(i));}]);
     steps.push(["dark",()=>{closeSheet();S.settings.theme="dark";applyTheme();showTab("home");}]);
-    for(const [name,fn] of steps){try{fn();window.scrollTo(0,0);}catch(e){log("ERR","step "+name+" "+e.message);}await wait(1500);log("SHOT",name);await wait(3500);}
+    for(const [name,fn] of steps){try{fn();window.scrollTo(0,0);}catch(e){log("ERR","step "+name+" "+e.message);}await wait(1500);await shot(name);}
     /* 大きい画面（iPad）では2列、iPhone では1列になっているか */
     await check("layout",async()=>{closeSheet();showTab("home");const d=getComputedStyle(document.querySelector(".screen.active")).display,w=innerWidth;if((w>=760)!==(d==="grid"))throw new Error("width "+w+" display "+d);return w+"px "+d;});
     if(has("safetyText"))await check("safety-text",async()=>{const t=safetyText();if(!/無事/.test(t))throw new Error(t);return t.split("\n").length+" lines";});
@@ -54,7 +58,7 @@
     S.settings.theme="auto";applyTheme();closeSheet();showTab("sos");
     /* sharePaper は共有シートが閉じるまで戻らないので待たない */
     try{sheetPaper();sharePaper().then(()=>log("INFO","share-sheet-closed")).catch(e=>log("ERR","share "+((e&&e.message)||e)));}catch(e){log("ERR","share "+e.message);}
-    await wait(3500);log("SHOT","share");await wait(3500);
+    await wait(3500);await shot("share");
     log("DONE");
   });
 })();
