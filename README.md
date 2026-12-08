@@ -133,6 +133,7 @@
   tools/                  アイコン生成（icon-gen.html, make-icons.sh）、スクリーンショット撮影（shot.html, take-shots.sh）、
                           提案書のPDF（make-pdf.sh）、iOSシミュレータでの確認（sim-run.sh, sim-selfcheck.js）
   ios-app/                iOSアプリ（Capacitor）。手順は ios-app/岩崎さんへの引き渡し手順.md。App Store 用の画像は ios-app/screenshots/
+  .claude/launch.json     ローカル確認用サーバの設定（http://localhost:8771/ 。`?demo=1` でサンプル入り）
   .github/workflows/      iOSビルド確認（ios-build.yml）とシミュレータでの起動確認（ios-sim-check.yml）。GitHub Actions・macOS 26・Xcode 26
 ```
 
