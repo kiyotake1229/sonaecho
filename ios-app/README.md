@@ -11,7 +11,7 @@ Webアプリ本体（`../index.html`）をネイティブiOSアプリとして�
 |------|------|
 | Capacitorプロジェクト | 構築済み（`work.ltv.sonaecho` / そなえ帳） |
 | Xcodeプロジェクト生成 | 済み（`ios/App/App.xcworkspace`） |
-| アプリアイコン・スプラッシュ | 生成済み（`assets/icon.png` 1024px から） |
+| アプリアイコン・スプラッシュ | 生成済み（`assets/icon.png` 1024px から）。起動画面の画像は 2048×2048（大きすぎると起動のときに真っ黒になる。docs #0017） |
 | ネイティブ触覚・通知・保存・共有 | 組み込み済み（`../index.html` 内で `NATIVE` 分岐） |
 | 防災カードの画像の保存・共有 | 組み込み済み（v1.1。`@capacitor/filesystem` を追加、`Info.plist` に `NSPhotoLibraryAddUsageDescription`） |
 | 縦画面固定（iPhone） | 設定済み（`Info.plist`）。iPad は縦横どちらも可（v1.2 で2列表示に対応） |
@@ -52,7 +52,7 @@ ios-app/
 ```bash
 npm install        # 依存取得（初回のみ。node_modules は Dropbox 同期負荷のため削除してある）
 npm run sync       # ../index.html の変更をiOSプロジェクトへ反映
-npm run icons      # アイコン・スプラッシュ再生成（assets/icon.png から）
+npm run icons      # アイコン・スプラッシュ再生成（assets/icon.png から）。最後に起動画面の画像を 2048px に縮める（docs #0017）
 npm run open       # Xcodeで開く（要Xcode）
 ```
 
