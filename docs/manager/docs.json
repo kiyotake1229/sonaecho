@@ -1,8 +1,18 @@
 {
-  "next_no": 18,
-  "total": 17,
-  "generated_at": "2026-12-15T11:26:30.471530",
+  "next_no": 19,
+  "total": 18,
+  "generated_at": "2026-12-23T00:50:18.345112",
   "documents": [
+    {
+      "no": 18,
+      "date": "2026-12-23",
+      "type": "BUG",
+      "category": "PWA",
+      "title": "ほかのアプリの控えを消していた不具合",
+      "filename": "20261223_BUG_0018_PWA_ほかのアプリの控えを消していた不具合.md",
+      "extension": "md",
+      "summary": "「そなえ帳」の Service Worker（`sw.js`）は、有効になる時に「今の名前以外の控え（キャッシュ）を全部消す」作りだった。ブラウザの控え（Cache Storage）は、公開先（`https://kiyotake1229.github.io`）ごとに1つで、フォルダ（`/sonaecho/`）ごとには分かれない。そのため、そなえ帳を初めて開いた時と、そなえ帳の版が上がった時に、同じ"
+    },
     {
       "no": 17,
       "date": "2026-12-15",
